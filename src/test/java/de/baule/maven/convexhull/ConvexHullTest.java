@@ -2,7 +2,6 @@ package de.baule.maven.convexhull;
 
 import javax.vecmath.Point2d;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -161,7 +160,6 @@ class ConvexHullTest {
         assertEquals(expectedConvexHull, convexHull.generateConvexHull(points));
     }
 
-    @Disabled("Graham Scan behandelt kollineare Punkte derzeit noch nicht korrekt")
     @ParameterizedTest
     @MethodSource("implementations")
     void testConvexHullCollinear(final ConvexHull convexHull) {
@@ -177,5 +175,24 @@ class ConvexHullTest {
         points.add(p4);
 
         assertEquals(List.of(p1, p4), convexHull.generateConvexHull(points));
+    }
+
+    @ParameterizedTest
+    @MethodSource("implementations")
+    void testConvexHullWithCollinearBoundaryPoint(final ConvexHull convexHull) {
+        final Point2d p1 = new Point2d(0, 0);
+        final Point2d p2 = new Point2d(1, 0);
+        final Point2d p3 = new Point2d(2, 0);
+        final Point2d p4 = new Point2d(2, 2);
+        final Point2d p5 = new Point2d(0, 2);
+
+        final Set<Point2d> points = new HashSet<>();
+        points.add(p1);
+        points.add(p2);
+        points.add(p3);
+        points.add(p4);
+        points.add(p5);
+
+        assertEquals(List.of(p1, p3, p4, p5), convexHull.generateConvexHull(points));
     }
 }
