@@ -1,6 +1,7 @@
 package de.baule.maven.convexhull;
 
 import javax.vecmath.Point2d;
+
 import org.eclipse.jdt.annotation.NonNull;
 
 import java.util.ArrayList;
@@ -18,16 +19,20 @@ public class ConvexHullImplJarvisMarch implements ConvexHull {
     @NonNull
     public List<Point2d> generateConvexHull(final @NonNull Set<Point2d> points) {
 
+        Set<Point2d> filteredPoints = Util.requireFiniteCoordinates(points);
+
         final List<Point2d> convexHull = new ArrayList<>();
 
-        final Point2d firstHullPoint = Util.computeLeftmostLowest(points);
+        final Point2d firstHullPoint = Util.computeLeftmostLowest(filteredPoints);
         if (firstHullPoint != null) {
             // the convex hull is built starting with the leftmost-lowest point and continues counter-clockwise
-            Point2d prevPoint = firstHullPoint;
+            Point2d nextPoint = firstHullPoint;
             do {
-                convexHull.add(prevPoint);
-                Point2d nextPoint = null;
-                for (final Point2d point : points) {
+                convexHull.add(nextPoint);
+                Point2d prevPoint = nextPoint;
+
+                nextPoint = null;
+                for (final Point2d point : filteredPoints) {
                     // search next point from set of all points that
                     // - is not the previous one
                     // - and has the smallest curve
@@ -45,8 +50,8 @@ public class ConvexHullImplJarvisMarch implements ConvexHull {
                         }
                     }
                 }
-                prevPoint = nextPoint;
-            } while (prevPoint != null && !firstHullPoint.equals(prevPoint));
+
+            } while (nextPoint != null && !firstHullPoint.equals(nextPoint));
         }
 
         return convexHull;

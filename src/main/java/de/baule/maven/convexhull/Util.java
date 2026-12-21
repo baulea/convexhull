@@ -1,11 +1,14 @@
 package de.baule.maven.convexhull;
 
 import javax.vecmath.Point2d;
+
 import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.Nullable;
 
 import java.util.Comparator;
+import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public final class Util {
 
@@ -74,5 +77,22 @@ public final class Util {
 
         final double val = (p2.y - p1.y) * (p3.x - p2.x) - (p2.x - p1.x) * (p3.y - p2.y);
         return val == 0 ? 0 : val < 0 ? -1 : 1;
+    }
+
+    /**
+     * checks the set for finite coordinates
+     *
+     * @param points set of points
+     * @throws IllegalArgumentException for non-finite coordinates or NaN
+     */
+    public static Set<Point2d> requireFiniteCoordinates(@NonNull Set<Point2d> points) throws IllegalArgumentException {
+        return points.stream()
+                .filter(Objects::nonNull)
+                .map(point -> {
+                    if (!Double.isFinite(point.x) || !Double.isFinite(point.y)) {
+                        throw new IllegalArgumentException("Non-finite coordinates: " + point);
+                    }
+                    return point;
+                }).collect(Collectors.toSet());
     }
 }

@@ -1,14 +1,15 @@
 package de.baule.maven.convexhull;
 
 import javax.vecmath.Point2d;
+
 import org.eclipse.jdt.annotation.NonNull;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 import java.util.Stack;
+import java.util.stream.Collectors;
 
 /**
  * <p><a href="https://en.wikipedia.org/wiki/Graham_scan">Graham Scan (Wikipedia)</a></p>
@@ -21,15 +22,17 @@ public class ConvexHullImplGrahamScan implements ConvexHull {
     @NonNull
     public List<Point2d> generateConvexHull(final @NonNull Set<Point2d> points) {
 
+        Set<Point2d> filteredPoints = Util.requireFiniteCoordinates(points);
+
         final LinkedList<Point2d> convexHull = new LinkedList<>();
 
-        final Point2d firstHullPoint = Util.computeLowestLeftmost(points);
+        final Point2d firstHullPoint = Util.computeLowestLeftmost(filteredPoints);
         if (firstHullPoint != null) {
             // the convex hull is built starting with the lowest-leftmost point
             // and continues counter-clockwise
             convexHull.add(firstHullPoint);
 
-            final List<Point2d> sortedPolygonPoints = this.removeFirstAndSort(points, firstHullPoint);
+            final List<Point2d> sortedPolygonPoints = this.removeFirstAndSort(filteredPoints, firstHullPoint);
 
             final Stack<Point2d> stack = new Stack<>();
 
@@ -60,18 +63,12 @@ public class ConvexHullImplGrahamScan implements ConvexHull {
      * @param p0     point to remove
      * @return remaining list of points
      */
-    private List<Point2d> removeFirstAndSort(final Set<Point2d> points, @NonNull final Point2d p0) {
+    private List<Point2d> removeFirstAndSort(@NonNull final Set<Point2d> points, @NonNull final Point2d p0) {
 
         final Comparator<? super Point2d> comparator = (Comparator<Point2d>) (p1, p2) -> Util.orientation(p0, p1, p2);
 
-        final List<Point2d> list = new ArrayList<>(points);
-        // remove first point from list, which has been already added to complex hull.
-        // As list was constructed from a set, list can contain p0 only once.
-        list.remove(p0);
-        // sort remaining point counter-clockwise around p0
-        list.sort(comparator);
-
-        return list;
+        // create list from points, ignoring null items and p0, sort remaining point counter-clockwise around p0
+        return points.stream().filter(item -> !item.equals(p0)).sorted(comparator).collect(Collectors.toList());
     }
 
 }
