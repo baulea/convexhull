@@ -27,7 +27,7 @@ Add this dependency to your project Maven config:
 <dependency>
     <groupId>de.baule.maven</groupId>
     <artifactId>convexhull</artifactId>
-    <version>0.0.3</version>
+    <version>1.0.0</version>
 </dependency>
 ```
 
