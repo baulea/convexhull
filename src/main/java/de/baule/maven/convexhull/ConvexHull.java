@@ -1,11 +1,15 @@
 package de.baule.maven.convexhull;
 
 import javax.vecmath.Point2d;
+
 import org.eclipse.jdt.annotation.NonNull;
 
 import java.util.List;
 import java.util.Set;
 
+/**
+ * Common interface for convex hull algorithms.
+ */
 public interface ConvexHull {
     /**
      * Generate the convex hull from a set of points

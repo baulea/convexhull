@@ -17,6 +17,12 @@ import java.util.stream.Collectors;
  */
 public class ConvexHullImplGrahamScan implements ConvexHull {
 
+    /**
+     * Creates a new Graham scan convex hull implementation.
+     */
+    public ConvexHullImplGrahamScan() {
+    }
+
     @Override
     @NonNull
     public List<Point2d> generateConvexHull(final @NonNull Set<Point2d> points) {

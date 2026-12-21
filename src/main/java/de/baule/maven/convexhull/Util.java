@@ -10,6 +10,9 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/**
+ * utility class for calculation on Point2d
+ */
 public final class Util {
 
     private static final Comparator<Point2d> LEFTMOST_LOWEST =
@@ -83,6 +86,7 @@ public final class Util {
      * checks the set for finite coordinates
      *
      * @param points set of points
+     * @return set of points without null items
      * @throws IllegalArgumentException for non-finite coordinates or NaN
      */
     public static Set<Point2d> requireFiniteCoordinates(@NonNull Set<Point2d> points) throws IllegalArgumentException {

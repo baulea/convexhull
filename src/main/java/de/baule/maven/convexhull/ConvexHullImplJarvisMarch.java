@@ -15,6 +15,12 @@ import java.util.Set;
  */
 public class ConvexHullImplJarvisMarch implements ConvexHull {
 
+    /**
+     * Creates a new Jarvis march convex hull implementation.
+     */
+    public ConvexHullImplJarvisMarch() {
+    }
+
     @Override
     @NonNull
     public List<Point2d> generateConvexHull(final @NonNull Set<Point2d> points) {
